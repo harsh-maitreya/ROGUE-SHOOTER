@@ -1,0 +1,31 @@
+[gd_scene load_steps=3 format=3 uid="uid://cci3i1brpyhy8"]
+
+[ext_resource type="Script" uid="uid://cgf1vk2lpxyi8" path="res://Entities/Scenes/scent_trail.gd" id="1_lmlmr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_riolb"]
+size = Vector2(19.1984, 20.2559)
+
+[node name="scent_trail" type="Area2D" groups=["follow"]]
+collision_layer = 64
+collision_mask = 32
+script = ExtResource("1_lmlmr")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+offset_left = 5.0
+offset_top = 6.0
+offset_right = 23.0
+offset_bottom = 27.0
+scale = Vector2(-0.594301, -0.556352)
+color = Color(0, 0.956863, 0.945098, 0.552941)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-4.91738e-07, 0.124767)
+scale = Vector2(1.04175, 0.975046)
+shape = SubResource("RectangleShape2D_riolb")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.8
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

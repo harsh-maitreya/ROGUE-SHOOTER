@@ -1,0 +1,74 @@
+[gd_scene load_steps=8 format=3 uid="uid://b1rk2152lgyo8"]
+
+[ext_resource type="Texture2D" uid="uid://cs8u7f32v6yek" path="res://Sprites/ammo.png" id="1_2x6qn"]
+[ext_resource type="Script" uid="uid://bp0dci3yw084e" path="res://Interactables/interactables_scripts/ammo_1.gd" id="1_b24cu"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_b24cu"]
+
+[sub_resource type="Animation" id="Animation_b24cu"]
+resource_name = "Active"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
+}
+
+[sub_resource type="Animation" id="Animation_nlyl5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_6dins"]
+resource_name = "Active"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4v20n"]
+_data = {
+&"Active": SubResource("Animation_b24cu"),
+&"RESET": SubResource("Animation_nlyl5"),
+&"x": SubResource("Animation_6dins")
+}
+
+[node name="ammo_1" type="Area2D"]
+y_sort_enabled = true
+script = ExtResource("1_b24cu")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+y_sort_enabled = true
+texture = ExtResource("1_2x6qn")
+hframes = 5
+
+[node name="ammo_collider" type="CollisionShape2D" parent="."]
+z_as_relative = false
+shape = SubResource("CircleShape2D_b24cu")
+
+[node name="anim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_4v20n")
+}
+autoplay = "Active"
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 3.0
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
